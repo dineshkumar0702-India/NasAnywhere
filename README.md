@@ -172,4 +172,4 @@ SMB support comes from [smbj](https://github.com/hierynomus/smbj), and share lis
 
 ---
 
-This is an independent project. It isn't affiliated with Western Digital or Tailscale.
+Released under the [MIT License](LICENSE). This is an independent project. It isn't affiliated with Western Digital or Tailscale.
