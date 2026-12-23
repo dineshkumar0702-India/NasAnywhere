@@ -159,9 +159,9 @@ as the home computer.
 | Save a file to the phone | Works | Works |
 | Create a folder | Works | Works |
 | Open a file | Not tested separately | Works |
-| Upload | Works | Not yet confirmed |
+| Upload | Works | Works |
 
-Signing in with a password hasn't been confirmed yet.
+Signing in with a NAS user name and password works too.
 
 ## For developers
 
