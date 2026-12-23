@@ -163,6 +163,9 @@ as the home computer.
 
 Signing in with a NAS user name and password works too.
 
+Remote access also came back after restarting the Mac mini. After restarting your own home computer, check that
+Tailscale has reconnected; on some systems it only starts once someone signs in.
+
 ## For developers
 
 Kotlin with plain Android views, in three files under `app/src/main/java/app/nasanywhere`:
