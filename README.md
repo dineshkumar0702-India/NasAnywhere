@@ -48,31 +48,35 @@ You use the same NAS address in both cases.
 
 - An Android phone with Android 10 or newer
 - A NAS with SMB 2 or 3 turned on, its IP address, and a user name and password for it
-- A computer with [Android Studio](https://developer.android.com/studio), to build the app
 - For access away from home: a Tailscale account, and a computer at home that stays on
 
-## Step 1: Build and install the app
+## Step 1: Install the app
 
-There is no ready-made download, so you build the app yourself.
+1. On your phone, open the [latest release](https://github.com/dineshkumar0702-India/NasAnywhere/releases/latest)
+   and download the `.apk` file under **Assets**.
+2. Open the downloaded file. Android asks you to allow installs from your browser or file manager, because the
+   app isn't from the Play Store. Allow it, then tap **Install**. You can turn that permission off again afterwards.
 
-1. Get the code: `git clone` this repository, or use **Code > Download ZIP** and unzip it.
-2. Open the folder in Android Studio and wait for it to finish syncing. Install any SDK parts it asks for.
-3. On the phone, [turn on USB debugging](https://developer.android.com/studio/debug/dev-options) and
-   connect it to the computer.
-4. Pick your phone at the top of Android Studio and press **Run**.
+To update, install a newer release over the old one. Your sign-in is kept.
 
 <details>
-<summary>Building from the command line instead</summary>
+<summary>Building the app yourself instead</summary>
 
-Set `JAVA_HOME` to a JDK (17 or newer; Android Studio's `jbr` folder works) and `ANDROID_HOME` to your Android SDK. Then:
+**Android Studio:** clone this repository, open the folder, wait for it to sync, connect your phone with
+[USB debugging](https://developer.android.com/studio/debug/dev-options) on and press **Run**.
+
+**Command line:** set `JAVA_HOME` to a JDK (17 or newer; Android Studio's `jbr` folder works) and
+`ANDROID_HOME` to your Android SDK. Then:
 
     ./gradlew assembleRelease        # macOS, Linux
     gradlew.bat assembleRelease      # Windows
 
     adb install -r app/build/outputs/apk/release/app-release.apk
 
-The APK is signed with your computer's debug key. Android only accepts updates signed with the same
-key, so build updates on the same computer or keep a private copy of `.android/debug.keystore`.
+Your build is signed with your computer's own debug key, so Android won't install it over a downloaded release,
+or the other way round. Uninstall one before installing the other. To use your own release key, create
+`keystore.properties` in the project folder with `storeFile`, `storePassword` and `keyAlias`.
+Never commit that file.
 </details>
 
 ## Step 2: Connect at home
@@ -132,7 +136,7 @@ Keep the app open during transfers. They may stop if you leave it.
 | "Can't reach the NAS" away from home | Check that Tailscale is on, the home computer is awake, and the route is approved (step 3, item 4). |
 | Works on mobile data but not on some Wi-Fi | That Wi-Fi may use the same address range as your home. Stay on mobile data. |
 | "Wrong user name or password" | Use a user from the NAS dashboard, not your WD or Tailscale account. |
-| Android refuses to install an update | It was built on another computer. Uninstall the app first, then install again. |
+| Android refuses to install an update | The installed copy was signed with a different key, for example one you built yourself. Uninstall it, then install again. |
 
 ## Security
 
@@ -172,4 +176,5 @@ SMB support comes from [smbj](https://github.com/hierynomus/smbj), and share lis
 
 ---
 
-Released under the [MIT License](LICENSE). This is an independent project. It isn't affiliated with Western Digital or Tailscale.
+Released under the [MIT License](LICENSE). The libraries it includes have their own
+[licenses](app/src/main/assets/THIRD_PARTY_NOTICES.txt). This is an independent project. It isn't affiliated with Western Digital or Tailscale.

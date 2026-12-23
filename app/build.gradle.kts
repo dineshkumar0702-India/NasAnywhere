@@ -1,4 +1,10 @@
+import java.util.Properties
+
 plugins { id("com.android.application") }
+
+// Optional and never committed: storeFile, storePassword and keyAlias of the release key.
+val releaseKey = rootProject.file("keystore.properties").takeIf { it.exists() }
+    ?.let { file -> Properties().apply { file.inputStream().use { load(it) } } }
 
 android {
     namespace = "app.nasanywhere"
@@ -10,11 +16,17 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    if (releaseKey != null) signingConfigs.create("release") {
+        storeFile = file(releaseKey.getProperty("storeFile"))
+        storePassword = releaseKey.getProperty("storePassword")
+        keyAlias = releaseKey.getProperty("keyAlias")
+        keyPassword = releaseKey.getProperty("storePassword")
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Personal sideloaded build: signed with this PC's debug key.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without a release key, builds are signed with the computer's own debug key.
+            signingConfig = signingConfigs.getByName(if (releaseKey != null) "release" else "debug")
         }
     }
     compileOptions {

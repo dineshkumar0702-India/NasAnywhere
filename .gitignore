@@ -3,3 +3,7 @@ build/
 local.properties
 .kotlin/
 *.apk
+
+keystore.properties
+*.jks
+*.keystore
