@@ -156,8 +156,10 @@ as the home computer.
 | | Home Wi-Fi | Through Tailscale |
 |---|---|---|
 | Connect and list shares (as guest) | Works | Works |
-| Save a file to the phone | Works | Not yet confirmed |
-| Upload, create a folder | Works | Not yet confirmed |
+| Save a file to the phone | Works | Works |
+| Create a folder | Works | Works |
+| Open a file | Not tested separately | Works |
+| Upload | Works | Not yet confirmed |
 
 Signing in with a password hasn't been confirmed yet.
 
