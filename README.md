@@ -179,7 +179,7 @@ as the home computer.
 
 Signing in with a NAS user name and password works too.
 
-Connecting to the NAS from the Files app on an iPhone works.
+Connecting from the Files app on an iPhone works too, tested on mobile data through Tailscale.
 
 Remote access also came back after restarting the Mac mini. After restarting your own home computer, check that
 Tailscale has reconnected; on some systems it only starts once someone signs in.
