@@ -128,6 +128,22 @@ It also helps to reserve the NAS's IP address in your router, so it doesn't chan
 
 Keep the app open during transfers. They may stop if you leave it.
 
+## iPhone and iPad
+
+NAS Anywhere is for Android only, but an iPhone doesn't need it: Apple's built-in **Files** app can open the
+same NAS.
+
+1. For access away from home, first set up the always-on computer in [step 3](#step-3-connect-from-anywhere).
+   Then install Tailscale from the App Store, sign in with the same account and turn it on.
+2. Open **Files**, tap **Browse**, then **⋯** and **Connect to Server**.
+3. Enter `smb://` followed by your NAS's address, for example `smb://192.168.0.206`, and tap **Connect**.
+4. Choose **Registered User** and enter your NAS user name and password.
+
+Your shares appear under **Shared**. To upload photos, use **Share > Save to Files** in the Photos app.
+
+Unlike NAS Anywhere, the Files app can delete, move and rename files on the NAS, and deleted files may not be
+recoverable.
+
 ## If something goes wrong
 
 | Problem | Try this |
@@ -162,6 +178,8 @@ as the home computer.
 | Upload | Works | Works |
 
 Signing in with a NAS user name and password works too.
+
+Connecting to the NAS from the Files app on an iPhone works.
 
 Remote access also came back after restarting the Mac mini. After restarting your own home computer, check that
 Tailscale has reconnected; on some systems it only starts once someone signs in.
